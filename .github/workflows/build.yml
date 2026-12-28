@@ -1,0 +1,19 @@
+name: build-windows
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install mingw
+        run: sudo apt-get update && sudo apt-get install -y mingw-w64
+      - name: compile
+        run: x86_64-w64-mingw32-g++ -std=c++17 -O2 stealer.cpp -o stealer.exe -lwinhttp -lcrypt32 -lbcrypt -ladvapi32 -static-libgcc -static-libstdc++ -municode
+      - name: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: stealer-windows
+          path: stealer.exe
