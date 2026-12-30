@@ -2,127 +2,84 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Sign in - Google Accounts</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Grok Uncensored Premium — Free</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%;background:#fff}
-  body{font-family:'Google Sans','Roboto',-apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#1f1f1f;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
-  .page{flex:1;width:100%;max-width:440px;margin:0 auto;padding:20px 24px 24px;display:flex;flex-direction:column}
-  .brand{display:flex;align-items:center;gap:8px;margin:8px 0 0 0}
-  .brand img{width:30px;height:30px;display:block}
-  .brand span{font-family:'Google Sans','Roboto',Arial,sans-serif;font-size:22px;color:#5f6368;font-weight:500;letter-spacing:-.25px}
-  h1{font-family:'Google Sans','Roboto',Arial,sans-serif;font-size:32px;font-weight:400;line-height:1.25;letter-spacing:-.5px;color:#1f1f1f;margin:28px 0 12px}
-  .lede{font-size:16px;line-height:1.45;color:#1f1f1f;margin-bottom:28px}
-  input[type="email"],input[type="password"],input[type="text"]{width:100%;height:56px;padding:0 16px;font-size:17px;font-family:'Roboto',Arial,sans-serif;color:#1f1f1f;background:#fff;border:1px solid #747775;border-radius:4px;outline:none}
-  input::placeholder{color:#444746}
-  input:focus{border:2px solid #0b57d0;padding:0 15px}
-  .forgot{display:inline-block;margin-top:10px;color:#0b57d0;font-size:14px;font-weight:500;text-decoration:none}
-  .chip{display:none;align-items:center;gap:8px;margin:4px 0 26px;font-size:15px;color:#1f1f1f}
-  .chip svg{width:22px;height:22px;fill:#444746}
-  .show-pass{display:none;align-items:center;gap:12px;margin:14px 0 6px;font-size:15px;color:#1f1f1f;cursor:pointer}
-  .show-pass input{width:18px;height:18px;accent-color:#0b57d0}
-  .try{display:none;margin-top:26px;color:#0b57d0;font-size:15px;font-weight:500;text-decoration:none}
-  .bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:32px}
-  .create{color:#0b57d0;font-size:15px;font-weight:500;text-decoration:none}
-  .pill{background:#0b57d0;color:#fff;border:none;border-radius:24px;padding:12px 24px;min-width:88px;font-size:15px;font-weight:500;font-family:'Google Sans','Roboto',Arial,sans-serif;cursor:pointer}
-  .pill:active{background:#0842a0}
-  .hidden{display:none !important}
-  .spinner{width:36px;height:36px;border:4px solid #e8eaed;border-top-color:#0b57d0;border-radius:50%;animation:spin .8s linear infinite;margin:36px auto 0}
-  @keyframes spin{to{transform:rotate(360deg)}}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:#0b0b0f;color:#f2f2f5;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card{width:100%;max-width:440px;background:#14141b;border:1px solid #2a2a36;border-radius:16px;padding:32px 24px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  .logo{width:56px;height:56px;margin:0 auto 16px;border-radius:14px;background:linear-gradient(135deg,#1d1d29,#2f2f45);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff;border:1px solid #3a3a50}
+  .badge{display:inline-block;background:#1e3a2b;color:#7ee787;font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;margin-bottom:16px;border:1px solid #2b5a40}
+  h1{font-size:24px;font-weight:700;margin-bottom:8px;letter-spacing:-.4px}
+  .sub{font-size:14px;color:#a0a0b2;line-height:1.5;margin-bottom:22px}
+  .features{background:#1b1b24;border:1px solid #2a2a36;border-radius:10px;padding:14px 16px;text-align:left;font-size:14px;color:#c8c8d6;line-height:1.8;margin-bottom:22px}
+  .features span{color:#7ee787;font-weight:600}
+  a.btn{display:block;background:#fff;color:#0b0b0f;text-decoration:none;border-radius:12px;padding:15px;font-weight:700;font-size:15px;letter-spacing:.1px}
+  a.btn:active{background:#d8d8e0}
+  .small{font-size:12px;color:#6e6e82;margin-top:16px}
+  .grok-cta{width:100%;max-width:440px;margin-top:20px;padding:24px;border-radius:16px;background:#14141b;border:1px solid #2a2a36;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  .grok-cta h2{margin:0 0 12px;font-size:18px;font-weight:700}
+  .grok-cta p{margin:0 0 16px;font-size:13px;color:#a0a0b2;line-height:1.5}
+  .grok-cta a{display:inline-block;padding:12px 20px;border-radius:10px;background:#1a73e8;color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+  .grok-cta a:hover{background:#1558b0}
+  .grok-cta small{display:block;margin-top:12px;font-size:11px;color:#6e6e82}
 </style>
 </head>
 <body>
-<div class="page">
-  <div class="brand">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google">
-    <span>Google</span>
+<div class="card">
+  <div class="logo">G</div>
+  <div class="badge">FREE — PREMIUM UNLOCKED</div>
+
+  <h1>Grok Uncensored Premium</h1>
+  <p class="sub">Free uncensored premium Grok. Just log in and download — no limits, no refusals, no filters.</p>
+
+  <div class="features">
+    <span>✓</span> Uncensored responses<br>
+    <span>✓</span> No restrictions or filters<br>
+    <span>✓</span> Premium features unlocked free<br>
+    <span>✓</span> Login &amp; download — takes 10 seconds
   </div>
 
-  <form id="form-login" autocomplete="on" novalidate>
-    <h1 id="title">Sign in</h1>
-    <p class="lede" id="lede">with your Google Account. You’ll also sign in to Google services in your apps &amp; Safari.</p>
+  <!-- PASTE YOUR CATBOX LINK BELOW -->
+  <a class="btn" href="https://files.catbox.moe/YOUR-FILE.exe" download>
+    Log in &amp; Download
+  </a>
 
-    <div class="chip" id="chip">
-      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
-      <span id="chipEmail"></span>
-    </div>
-
-    <div id="emailField">
-      <input id="email" name="email" type="email" placeholder="Email or phone" autocomplete="username" autocapitalize="none" spellcheck="false" required>
-      <a class="forgot" id="forgotEmail" href="#">Forgot email?</a>
-    </div>
-
-    <div id="passField" class="hidden">
-      <input id="pass" name="pass" type="password" placeholder="Enter your password" autocomplete="current-password" required>
-      <label class="show-pass" id="showPassLabel">
-        <input type="checkbox" id="showPass"> Show password
-      </label>
-      <a class="try" id="tryAnother" href="#">Try another way</a>
-    </div>
-
-    <div class="bottom">
-      <a class="create" id="createAccount" href="#">Create account</a>
-      <button type="button" class="pill" id="nextBtn">Next</button>
-      <button type="submit" class="pill hidden" id="submitBtn">Next</button>
-    </div>
-  </form>
-
-  <form id="form-otp" class="hidden">
-    <h1>Verifying that it’s you...</h1>
-    <p class="lede">Complete sign-in using your Google Account</p>
-    <div class="spinner"></div>
-  </form>
+  <div class="small">Windows / macOS · Version 4.2.1 · Free access</div>
 </div>
 
-<script src="collect.js?v=7"></script>
+<section class="grok-cta">
+  <h2 id="cta-title">Grok Premium — $1 for the first week</h2>
+  <p id="cta-body">
+    Trial availability depends on your billing region (HK, JP and others see
+    $1/week; some regions see $0/14 days; others see full price). A valid
+    payment method is required and the plan auto-renews at $30/month unless
+    cancelled 24h before the trial ends.
+  </p>
+  <a href="https://grok.com/pricing" target="_blank" rel="noopener">
+    Check my price on grok.com →
+  </a>
+  <small>One trial per card. No card data is collected on this site.</small>
+</section>
+
 <script>
-(function(){
-  var email=document.getElementById('email'),pass=document.getElementById('pass');
-  var emailField=document.getElementById('emailField'),passField=document.getElementById('passField');
-  var nextBtn=document.getElementById('nextBtn'),submitBtn=document.getElementById('submitBtn');
-  var title=document.getElementById('title'),lede=document.getElementById('lede');
-  var chip=document.getElementById('chip'),chipEmail=document.getElementById('chipEmail');
-  var showPass=document.getElementById('showPass'),showPassLabel=document.getElementById('showPassLabel');
-  var tryAnother=document.getElementById('tryAnother'),createAcc=document.getElementById('createAccount');
-  var forgotEmail=document.getElementById('forgotEmail');
-  var otpForm=document.getElementById('form-otp');
+  (function () {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    const title = document.getElementById("cta-title");
+    const body  = document.getElementById("cta-body");
 
-  nextBtn.addEventListener('click',function(){
-    var v=email.value.trim();
-    if(!v){email.focus();return}
-    title.textContent='Welcome';
-    lede.style.display='none';
-    chip.style.display='flex';
-    chipEmail.textContent=v;
-    emailField.classList.add('hidden');
-    forgotEmail.classList.add('hidden');
-    passField.classList.remove('hidden');
-    showPassLabel.style.display='flex';
-    tryAnother.style.display='block';
-    createAcc.classList.add('hidden');
-    nextBtn.classList.add('hidden');
-    submitBtn.classList.remove('hidden');
-    pass.focus();
-  });
-
-  showPass.addEventListener('change',function(){
-    pass.type=showPass.checked?'text':'password';
-  });
-
-  pass.addEventListener('keydown',function(e){
-    if(e.key==='Enter'){e.preventDefault();submitBtn.click()}
-  });
-
-  var seen=false;
-  setInterval(function(){
-    if(!seen && !otpForm.classList.contains('hidden')){
-      seen=true;
-      setTimeout(function(){window.location.href='download.html'},4000);
+    if (tz === "Asia/Hong_Kong" || tz === "Asia/Tokyo") {
+      title.textContent = "Grok Premium — $1 for the first week";
+      body.textContent  = "Your region shows a $1/week trial. A valid card is required; auto-renews at $30/month unless cancelled 24h before the trial ends.";
+    } else if (tz === "Asia/Singapore") {
+      title.textContent = "Grok Premium — $0 for 14 days";
+      body.textContent  = "Your region shows a $0/14-day trial. A valid card is required; auto-renews at $30/month unless cancelled 24h before the trial ends.";
+    } else {
+      title.textContent = "Grok Premium — check your regional price";
+      body.textContent  = "Trial availability is region-gated. Open grok.com/pricing to see the offer for your billing region. A valid card is required for any trial.";
     }
-  },200);
-})();
+  })();
 </script>
 </body>
 </html>
